@@ -1,3 +1,12 @@
+---
+title: Migration guide
+summary: Breaking changes between major Netomi Chat SDK versions and the code changes each requires.
+owner: Netomi Mobile SDK team
+status: active
+type: library
+lastReviewed: 2026-02-01
+---
+
 # Migration Guide
 
 [← Back to documentation index](../README.md)
@@ -141,7 +150,7 @@ From Java, pass `isDynamicEnv` too: `NCWChatSdk.isInitialized("YOUR_BOT_REF_ID",
 
 #### Also check
 
-- **`initialize` no longer drops analytics events that are waiting to be sent.** Until analytics finishes setting up, the SDK holds its analytics events in a queue. The removed `String` overload emptied that queue every time you called it. The `NCWEnvironment` overload has never done this. If you call `initialize` again before analytics has finished setting up, for example to switch bots, the earlier events are now sent to your [analytics tracker](installation.md#optional-analytics) once it is ready. No code change is needed. After analytics has finished setting up, events are sent straight away and this doesn't apply.
+- **`initialize` no longer drops analytics events that are waiting to be sent.** Until analytics finishes setting up, the SDK holds its analytics events in a queue. The removed `String` overload emptied that queue every time you called it. The `NCWEnvironment` overload has never done this. If you call `initialize` again before analytics has finished setting up, for example to switch bots, the earlier events are now sent to your [analytics tracker](integration.md#optional-analytics) once it is ready. No code change is needed. After analytics has finished setting up, events are sent straight away and this doesn't apply.
 - **Prebuilt libraries must be recompiled.** Code compiled against 2.x that calls a removed method, such as a wrapper library, fails at runtime with `NoSuchMethodError` until it is rebuilt against the new version.
 
 ---
@@ -217,7 +226,7 @@ NCWChatSdk.launch(this, null, new NCWAnimationConfig(), new NCWLaunchCallback() 
 
 | Change | Where it's covered |
 | --- | --- |
-| Maven coordinate `com.netomi.chat:-android` replaced by `com.netomi.chat:chat-widget-android` | [Installation → Migration example](installation.md#migration-example) |
+| Maven coordinate `com.netomi.chat:-android` replaced by `com.netomi.chat:chat-widget-android` | [Integration guide → Migration example](integration.md#migration-example) |
 
 ---
 
@@ -225,4 +234,4 @@ NCWChatSdk.launch(this, null, new NCWAnimationConfig(), new NCWLaunchCallback() 
 
 - Launch options and error codes → **[Usage](usage.md)**
 - Initialization errors (`NCWErrorData`) → **[Usage](usage.md#optional-handle-initialization-errors)**
-- Something not working → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Something not working → **[Runbook](runbook.md)**

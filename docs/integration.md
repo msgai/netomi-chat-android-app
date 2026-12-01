@@ -1,12 +1,30 @@
-# Installation
+---
+title: Integration guide
+summary: How to add the Netomi Chat SDK (com.netomi.chat:chat-widget-android) to an Android app, plus an index of the per-feature SDK guides.
+owner: Netomi Mobile SDK team
+status: active
+type: library
+lastReviewed: 2026-02-01
+---
+
+# Integration guide
 
 [← Back to documentation index](../README.md)
 
-> **What this guide covers:** how to add the SDK to your project, the supported installation method, and the third-party dependencies managed by the SDK.
->
-> **Read this when:** you are integrating the SDK for the first time, or upgrading to a new version.
->
-> **Upgrading to a new major version?** Also read the [Migration Guide](migration.md) for the code changes it needs.
+This page covers adding the SDK to your project. The working reference implementation is this repo's `:app` module (see [Architecture](architecture.md)).
+
+## Feature guides
+
+| Guide | Read this when |
+| --- | --- |
+| [Usage](usage.md) | You need the core lifecycle: `initialize`, `launch`, hide/resume, `clearChatSession`. Start here after installing. |
+| [UI Theming](ui-theming.md) | Dashboard styling is not enough and you need code-level colors, header, footer, bubbles, dark mode. |
+| [Push Notifications](push-notifications.md) | Chat replies should arrive as push notifications (`setPushToken`). |
+| [Events & Authentication](events-and-auth.md) | Your bot uses JWT sessions, or you need SDK event callbacks / `sendEventToSdk`. |
+| [Advanced](advanced.md) | Initial menu, custom parameters, custom API headers, logging. |
+| [Security & Privacy](security.md) | Play Store Data safety, secrets and PII guidance. |
+| [Migration Guide](migration.md) | Upgrading between major versions, or the build breaks after an upgrade. |
+| [Runbook](runbook.md) | Something is not working; debugging steps and FAQ. |
 
 ---
 
@@ -17,13 +35,13 @@
 - `compileSdk` / `targetSdk` 36 recommended
 - Gradle 8.6 or higher, JDK 17
 - Kotlin (the SDK is written in Kotlin; Java host apps are also supported)
-- Your Bot Credentials from Netomi (`botRefId`, `environment`)
+- Your bot credentials from Netomi (`botRefId`, `environment`)
 
 > **Important:** Do not add AWS IoT or Lottie manually.
 > The `chat-widget-android` dependency manages those for you and they resolve
 > transitively. **Mixpanel and voice input (Speech-to-Text) are the
 > exceptions** — both are **optional, opt-in** artifacts. See
-> [Optional: Mixpanel analytics](#optional-analytics) and
+> [Optional: Analytics](#optional-analytics) and
 > [Optional: Voice input (Speech-to-Text)](#optional-voice-stt) below.
 
 ---
@@ -72,8 +90,7 @@
    > The SDK uses modern Java 8+ APIs (like `java.time`, `Optional`, streams, etc.)
    > that aren't natively available on older Android versions. Desugaring is a
    > build-time process that converts these modern APIs into equivalent code that
-   > works on Android 8.0+. The `desugar_jdk_libs` library provides these backported
-   > APIs at runtime. Without this, the app would crash with `NoClassDefFoundError`
+   > works on Android 8.0+. Without it, the app would crash with `NoClassDefFoundError`
    > or `MethodNotFoundException` on older devices.
 
 4. Click **Sync Project** in Android Studio to download the SDK and its
@@ -110,9 +127,7 @@ asks you to.
 | AndroidX DataStore / Security-Crypto | Local persistence |
 
 > Mixpanel and the Microsoft Cognitive Services Speech SDK are **not** in
-> this list — both are optional add-ons, not bundled by default. See
-> [Optional: Mixpanel analytics](#optional-analytics) and
-> [Optional: Voice input (Speech-to-Text)](#optional-voice-stt) below.
+> this list — both are optional add-ons, not bundled by default.
 
 > **16 KB page-size note:** the SDK ships native libraries that are 16 KB
 > page-size aligned (required by Google Play for apps targeting Android 15+).
@@ -138,8 +153,8 @@ dependencies {
 }
 ```
 
-That's it — no application code required. If you don't add this module, no
-Mixpanel classes are pulled into your APK/AAR.
+No application code is required. Without this module, no Mixpanel classes are
+pulled into your APK/AAR.
 
 ---
 
@@ -151,9 +166,6 @@ The chat UI's mic button stays hidden and voice input is unreachable unless
 you add the optional artifact below. (Voice **output** — the agent's spoken
 replies — has no Microsoft Speech dependency and works regardless.)
 
-If you want users to be able to speak their messages, add the optional
-`chat-widget-android-voicestt` artifact:
-
 ```kotlin
 dependencies {
     implementation("com.netomi.chat:chat-widget-android:4.0.1")
@@ -161,17 +173,14 @@ dependencies {
 }
 ```
 
-That's it — no application code required. Adding this module also declares
-the `RECORD_AUDIO` permission, requested at runtime the first time the user
-taps the mic button. If you don't add this module, no Microsoft Speech SDK
-classes or the `RECORD_AUDIO` permission are pulled into your APK/AAR, and
-the mic button never appears.
+No application code is required. This module also declares the
+`RECORD_AUDIO` permission, requested at runtime the first time the user taps
+the mic button. Without it, no Microsoft Speech SDK classes or the
+`RECORD_AUDIO` permission are pulled in, and the mic button never appears.
 
 ---
 
 ### ➡️ Next step
 
 Installed the SDK? Continue to **[Usage](usage.md)** to initialize and launch
-the chat.
-
-> Hitting a build or sync error? See **[Troubleshooting & FAQ](troubleshooting.md)**.
+the chat. Hitting a build or sync error? See the **[Runbook](runbook.md)**.
