@@ -1,3 +1,12 @@
+---
+title: Events and authentication
+summary: JWT authentication, SDK-to-app events and app-to-SDK events (sendEventToSdk) for the Netomi Chat SDK.
+owner: Netomi Mobile SDK team
+status: active
+type: library
+lastReviewed: 2026-02-01
+---
+
 # Events & Authentication
 
 [← Back to documentation index](../README.md)
@@ -294,5 +303,5 @@ If its input is invalid, `sendEventToSdk` throws an `NCWEventError` and sends no
 
 - Launch the chat (with or without a JWT) → **[Usage](usage.md)**
 - Pass extra metadata or custom headers → **[Advanced](advanced.md)**
-- JWT handling, consent, and PII → **[Security & Privacy](security-and-privacy.md)**
-- Auth or event issues? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- JWT handling, consent, and PII → **[Security & Privacy](security.md)**
+- Auth or event issues? → **[Runbook](runbook.md)**

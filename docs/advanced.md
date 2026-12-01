@@ -1,3 +1,12 @@
+---
+title: Advanced SDK controls
+summary: Initial menu, custom parameters, custom API headers and logging for the Netomi Chat SDK.
+owner: Netomi Mobile SDK team
+status: active
+type: library
+lastReviewed: 2026-02-01
+---
+
 # Advanced
 
 [← Back to documentation index](../README.md)
@@ -118,5 +127,5 @@ if (BuildConfig.DEBUG) {
 - Core launch & lifecycle → **[Usage](usage.md)**
 - Push notification setup → **[Push Notifications](push-notifications.md)**
 - JWT auth and events → **[Events & Authentication](events-and-auth.md)**
-- Consent, privacy, secrets → **[Security & Privacy](security-and-privacy.md)**
-- Something not working? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Consent, privacy, secrets → **[Security & Privacy](security.md)**
+- Something not working? → **[Runbook](runbook.md)**

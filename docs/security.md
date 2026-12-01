@@ -1,3 +1,12 @@
+---
+title: Security and access
+summary: Play Store Data safety, JWT/session handling and guidance for keeping secrets and PII out of the Netomi Chat SDK.
+owner: Netomi Mobile SDK team
+status: active
+type: library
+lastReviewed: 2026-02-01
+---
+
 # Security & Privacy
 
 [← Back to documentation index](../README.md)
@@ -38,6 +47,14 @@ Some APIs forward data to the AI backend or attach it to network requests. Send 
 
 ---
 
+## 🧪 Sample app notes
+
+- `app/google-services.json` (Firebase client config for push) is present in the repo. Never put server keys or JWT signing secrets in the sample app or in docs; refer to them by name only.
+- The manifest sets `android:allowBackup="false"` and declares only the `POST_NOTIFICATIONS` permission (`app/src/main/AndroidManifest.xml`).
+- `HomeActivity` requests `POST_NOTIFICATIONS` at runtime; `NotificationService` silently skips showing a notification if it is not granted.
+
+---
+
 ## ✅ Pre-submission checklist
 
 - [ ] Confirm your Play **Data safety** form declares any data **your app** collects, including attributes you pass to the SDK.
@@ -51,4 +68,4 @@ Some APIs forward data to the AI backend or attach it to network requests. Send 
 
 - Runtime controls (headers, logging) → **[Advanced](advanced.md)**
 - JWT auth and reauthorization → **[Events & Authentication](events-and-auth.md)**
-- Something not working? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Something not working? → **[Runbook](runbook.md)**

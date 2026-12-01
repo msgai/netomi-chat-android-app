@@ -1,3 +1,12 @@
+---
+title: Usage
+summary: Core Netomi Chat SDK lifecycle - initialize, launch, hide, resume and reset the chat.
+owner: Netomi Mobile SDK team
+status: active
+type: library
+lastReviewed: 2026-02-01
+---
+
 # Usage
 
 [← Back to documentation index](../README.md)
@@ -303,4 +312,4 @@ NCWChatSdk.clearChatSession(context)
 - Push notifications → **[Push Notifications](push-notifications.md)**
 - Authenticated sessions → **[Events & Authentication](events-and-auth.md)**
 - Configure consent, menus, headers, and logging → **[Advanced](advanced.md)**
-- Something not working? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Something not working? → **[Runbook](runbook.md)**
