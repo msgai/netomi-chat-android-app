@@ -1,3 +1,12 @@
+---
+title: Installation
+summary: Add the Netomi chat SDK to an Android project, with desugaring and optional artifacts.
+owner: Netomi Mobile SDK Team
+status: active
+type: library
+lastReviewed: 2026-05-01
+---
+
 # Installation
 
 [← Back to documentation index](../README.md)
@@ -174,4 +183,4 @@ the mic button never appears.
 Installed the SDK? Continue to **[Usage](usage.md)** to initialize and launch
 the chat.
 
-> Hitting a build or sync error? See **[Troubleshooting & FAQ](troubleshooting.md)**.
+> Hitting a build or sync error? See **[Operations and troubleshooting](runbook.md)**.

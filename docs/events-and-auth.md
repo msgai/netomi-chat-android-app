@@ -1,3 +1,12 @@
+---
+title: Events and authentication
+summary: JWT authentication, SDK events, and sending events back to the chat SDK.
+owner: Netomi Mobile SDK Team
+status: active
+type: library
+lastReviewed: 2026-05-01
+---
+
 # Events & Authentication
 
 [← Back to documentation index](../README.md)
@@ -34,7 +43,7 @@ NCWChatSdk.setCustomParameter(
 )
 ```
 
-> ⚠️ Custom parameters are metadata, not credentials. For authenticated bots, identity is still established by the JWT. Do not put secrets in custom parameters. See **[Advanced](advanced.md)** for the full custom-parameter API.
+> ⚠️ Custom parameters are metadata, not credentials. For authenticated bots, identity is still established by the JWT. Do not put secrets in custom parameters. See **[Configuration](configuration.md#custom-parameters)** for the custom-parameter API.
 
 ### Switching users / logging out
 
@@ -293,6 +302,6 @@ If its input is invalid, `sendEventToSdk` throws an `NCWEventError` and sends no
 ### ➡️ Related
 
 - Launch the chat (with or without a JWT) → **[Usage](usage.md)**
-- Pass extra metadata or custom headers → **[Advanced](advanced.md)**
-- JWT handling, consent, and PII → **[Security & Privacy](security-and-privacy.md)**
-- Auth or event issues? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Pass extra metadata or custom headers → **[Configuration](configuration.md)**
+- JWT handling, consent, and PII → **[Security and access](security.md)**
+- Auth or event issues? → **[Operations and troubleshooting](runbook.md)**

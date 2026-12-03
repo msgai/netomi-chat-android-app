@@ -1,3 +1,12 @@
+---
+title: Usage
+summary: Initialize, launch, hide, resume and reset the chat; error codes for initialize and launch.
+owner: Netomi Mobile SDK Team
+status: active
+type: library
+lastReviewed: 2026-05-01
+---
+
 # Usage
 
 [← Back to documentation index](../README.md)
@@ -302,5 +311,5 @@ NCWChatSdk.clearChatSession(context)
 - Style the chat in code → **[UI Theming](ui-theming.md)**
 - Push notifications → **[Push Notifications](push-notifications.md)**
 - Authenticated sessions → **[Events & Authentication](events-and-auth.md)**
-- Configure consent, menus, headers, and logging → **[Advanced](advanced.md)**
-- Something not working? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Configure consent, menus, headers, and logging → **[Configuration](configuration.md)**
+- Something not working? → **[Operations and troubleshooting](runbook.md)**

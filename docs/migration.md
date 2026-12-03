@@ -1,3 +1,12 @@
+---
+title: Migration Guide
+summary: Breaking changes between major SDK versions and the code changes each needs.
+owner: Netomi Mobile SDK Team
+status: active
+type: library
+lastReviewed: 2026-05-01
+---
+
 # Migration Guide
 
 [← Back to documentation index](../README.md)
@@ -225,4 +234,4 @@ NCWChatSdk.launch(this, null, new NCWAnimationConfig(), new NCWLaunchCallback() 
 
 - Launch options and error codes → **[Usage](usage.md)**
 - Initialization errors (`NCWErrorData`) → **[Usage](usage.md#optional-handle-initialization-errors)**
-- Something not working → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Something not working → **[Operations and troubleshooting](runbook.md)**
