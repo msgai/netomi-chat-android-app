@@ -1,3 +1,12 @@
+---
+title: Push Notifications
+summary: Give the SDK an FCM device token so chat replies arrive as push notifications.
+owner: Netomi Mobile SDK Team
+status: active
+type: library
+lastReviewed: 2026-05-01
+---
+
 # Push Notifications
 
 [← Back to documentation index](../README.md)
@@ -85,4 +94,4 @@ There is no separate "update" call. Calling `setPushToken(...)` with the new val
 
 - Open and manage the chat → **[Usage](usage.md)**
 - React to SDK events → **[Events & Authentication](events-and-auth.md)**
-- More push help → **[Troubleshooting & FAQ](troubleshooting.md)**
+- More push help → **[Operations and troubleshooting](runbook.md)**
