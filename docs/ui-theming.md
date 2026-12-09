@@ -1,3 +1,12 @@
+---
+title: UI Theming
+summary: Override the chat's colors, header, footer, bubbles and dark mode in code.
+owner: Netomi
+status: active
+type: library
+lastReviewed: 2026-12-03
+---
+
 # UI Theming
 
 [← Back to documentation index](../README.md)
@@ -469,5 +478,5 @@ NCWChatSdk.launch(context = this)
 ### ➡️ Related
 
 - Open the chat after styling → **[Usage](usage.md)**
-- Customize the initial menu shown to users → **[Advanced](advanced.md)**
-- Theming not taking effect? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Customize the initial menu shown to users → **[Configuration](configuration.md)**
+- Theming not taking effect? → **[Operations and troubleshooting](runbook.md)**

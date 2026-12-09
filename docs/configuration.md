@@ -1,14 +1,35 @@
-# Advanced
-
-[← Back to documentation index](../README.md)
-
-> **What this guide covers:** optional controls beyond the basic launch flow: custom menus, custom parameters, API headers, and logging.
->
-> **Read this when:** the [Usage](usage.md) flow works, but you need extra control over a specific behavior.
->
-> 💡 Each section below is **independent and optional**. Use only the sections relevant to your app. Looking for **push notifications**? See **[Push Notifications](push-notifications.md)**.
-
 ---
+title: Configuration
+summary: Build, sample-app and SDK runtime configuration (bot ID, environment, headers, parameters, logging).
+owner: Netomi
+status: active
+type: library
+lastReviewed: 2026-12-03
+---
+
+# Configuration
+
+## Sample app settings
+
+| Setting | Where | Notes |
+| --- | --- | --- |
+| `bot_ref_id` | `app/src/main/res/values/strings.xml` | Placeholder text by default; replace with your bot reference ID. Passed to `NCWChatSdk.initialize` in `HomeFragment`. |
+| Environment | `HomeFragment.onViewCreated` | Hardcoded `NCWEnvironment.us`. Other values: `sg`, `eu`, `qa`, `qaint`, `dev`. |
+| `app/google-services.json` | `app/` | Firebase project config for the Google Services plugin (`com.google.gms.google-services` 4.4.2). Never copy its values into docs. |
+| SDK version | `app/build.gradle.kts` | `com.netomi.chat:chat-widget-android:4.1.0`. |
+| Android versions | `app/build.gradle.kts` | `minSdk` 26, `targetSdk` 34, `compileSdk` 35, Java/Kotlin target 1.8, core library desugaring on (`desugar_jdk_libs` 2.1.3). |
+| Version catalog | `gradle/libs.versions.toml` | AGP 8.4.1, Kotlin 1.9.23, AndroidX, Material, Firebase Messaging. |
+| `gradle.properties` | repo root | `org.gradle.jvmargs=-Xmx2048m`, AndroidX enabled, non-transitive R classes. |
+| Repositories | `settings.gradle.kts` | `google()` and `mavenCentral()`; `FAIL_ON_PROJECT_REPOS`. |
+
+## SDK initialization options
+
+`NCWChatSdk.initialize(context, newBotRefId, environment, isDynamicEnv, errorHandler)` – see
+[Usage](usage.md#initialize-sdk) for parameters, error codes and `isInitialized(...)`.
+
+## SDK runtime options
+
+> 💡 The sections below are **independent and optional**; call each **before** launching the chat. Looking for **push notifications**? See **[Push Notifications](push-notifications.md)**.
 
 ## 🧩 Configure Initial Menu
 
@@ -118,5 +139,5 @@ if (BuildConfig.DEBUG) {
 - Core launch & lifecycle → **[Usage](usage.md)**
 - Push notification setup → **[Push Notifications](push-notifications.md)**
 - JWT auth and events → **[Events & Authentication](events-and-auth.md)**
-- Consent, privacy, secrets → **[Security & Privacy](security-and-privacy.md)**
-- Something not working? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Consent, privacy, secrets → **[Security and access](security.md)**
+- Something not working? → **[Operations and troubleshooting](runbook.md)**

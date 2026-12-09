@@ -1,3 +1,12 @@
+---
+title: Usage
+summary: Initialize, launch, hide, resume and reset the chat; error codes for initialize and launch.
+owner: Netomi
+status: active
+type: library
+lastReviewed: 2026-12-03
+---
+
 # Usage
 
 [← Back to documentation index](../README.md)
@@ -89,7 +98,7 @@ Fields are available through getters such as `error.getExceptionCode()` and `err
 
 > ⚠️ **Callback lifetime:** the SDK keeps `errorHandler` until the configuration fetch finishes, so it can run after the `Activity` or `Fragment` that called `initialize` has been destroyed. Prefer calling `initialize` from your `Application` with an app-scoped handler. If the handler touches UI, check that the component is still alive first (for example `isAdded` in a Fragment) and avoid holding the `Activity` or `Fragment` beyond its lifecycle.
 
-The same error is also delivered as an `error` event through `getEventUpdatesFromSDK`, whether or not you pass a handler. See [Events & Authentication](events-and-auth.md#initialization-error-events).
+The same error is also delivered as an `error` event through `getEventUpdatesFromSDK`, whether or not you pass a handler. See [Events & Authentication](events-and-auth.md#initialization-error-events). Sensitive values in the error text are replaced with `***` in both the handler and the event; see [Sensitive values in error events](events-and-auth.md#sensitive-values-in-error-events).
 
 | Situation | `type` | `exceptionCode` | `statusCode` | `statusMessage` |
 | --- | --- | --- | --- | --- |
@@ -175,6 +184,7 @@ NCWChatSdk.launch(
 - `callback` is invoked **only if the chat cannot be shown**.
 - It is **not** a completion callback.
 - It always runs on the **main thread** and receives the same `NCWErrorData` type as the `initialize(...)` error handler.
+- Sensitive values in the error text are replaced with `***`, as in `error` events; see [Sensitive values in error events](events-and-auth.md#sensitive-values-in-error-events).
 
 | Situation | `type` | `exceptionCode` | `statusCode` | `statusMessage` |
 | --- | --- | --- | --- | --- |
@@ -302,5 +312,5 @@ NCWChatSdk.clearChatSession(context)
 - Style the chat in code → **[UI Theming](ui-theming.md)**
 - Push notifications → **[Push Notifications](push-notifications.md)**
 - Authenticated sessions → **[Events & Authentication](events-and-auth.md)**
-- Configure consent, menus, headers, and logging → **[Advanced](advanced.md)**
-- Something not working? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Configure consent, menus, headers, and logging → **[Configuration](configuration.md)**
+- Something not working? → **[Operations and troubleshooting](runbook.md)**

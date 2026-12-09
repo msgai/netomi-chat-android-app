@@ -1,4 +1,13 @@
-# Troubleshooting & FAQ
+---
+title: Operations and troubleshooting
+summary: Debugging steps, common integration issues and FAQ for the Netomi chat SDK.
+owner: Netomi
+status: active
+type: library
+lastReviewed: 2026-12-03
+---
+
+# Operations and troubleshooting
 
 [← Back to documentation index](../README.md)
 
@@ -157,5 +166,5 @@ If logging and the steps above don't resolve the issue, contact Netomi support w
 - Core launch & lifecycle → **[Usage](usage.md)**
 - JWT auth and events → **[Events & Authentication](events-and-auth.md)**
 - Push notification setup → **[Push Notifications](push-notifications.md)**
-- Privacy and secrets → **[Security & Privacy](security-and-privacy.md)**
+- Privacy and secrets → **[Security and access](security.md)**
 - Upgrading and breaking changes → **[Migration Guide](migration.md)**

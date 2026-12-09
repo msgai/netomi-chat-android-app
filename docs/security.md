@@ -1,4 +1,13 @@
-# Security & Privacy
+---
+title: Security and access
+summary: Play Store data safety, JWT sessions, and keeping secrets and PII out of the chat SDK.
+owner: Netomi
+status: active
+type: library
+lastReviewed: 2026-12-07
+---
+
+# Security and access
 
 [← Back to documentation index](../README.md)
 
@@ -21,7 +30,7 @@ When you publish your app, Google Play requires a **Data safety** declaration. Y
 ## 🔐 Authentication & sessions
 
 - For bots configured for authenticated sessions, identity is established with a **JWT** you provide at launch and on reauthorization. See **[Events & Authentication](events-and-auth.md)**.
-- Treat JWTs as short-lived credentials: generate them server-side, scope them to the user, and refresh them through the reauthorization flow rather than embedding long-lived tokens in the app.
+- Treat JWTs as short-lived credentials: generate them server-side, scope them to the user, and refresh them with `refreshToken` or the reauthorization flow rather than embedding long-lived tokens in the app.
 - Use `clearChatSession(context)` when a user logs out or switches accounts so the next session starts clean. It ends any active conversation, dismisses the chat UI if visible, and clears the stored session state.
 
 ---
@@ -38,17 +47,25 @@ Some APIs forward data to the AI backend or attach it to network requests. Send 
 
 ---
 
+## Sample app specifics
+
+- `app/google-services.json` carries Firebase project config and is committed; do not paste its values into docs or tickets.
+- `AndroidManifest.xml` sets `allowBackup="false"` and declares only `POST_NOTIFICATIONS`.
+- Release builds have `isMinifyEnabled = false`; `app/proguard-rules.pro` holds only template comments.
+
+---
+
 ## ✅ Pre-submission checklist
 
 - [ ] Confirm your Play **Data safety** form declares any data **your app** collects, including attributes you pass to the SDK.
-- [ ] Generate JWTs server-side and refresh via the reauthorization flow.
+- [ ] Generate JWTs server-side. Refresh them before they expire with `refreshToken` (see **[Refresh a JWT](events-and-auth.md#refresh-a-jwt)**), and answer `REAUTHORIZATION_REQUEST` through the reauthorization flow.
 - [ ] Verify no secrets are passed via custom parameters or custom headers.
-- [ ] Keep SDK logging at `NetomiSDKLogLevel.NONE` in production (see **[Advanced](advanced.md)**).
+- [ ] Keep SDK logging at `NetomiSDKLogLevel.NONE` in production (see **[Configuration](configuration.md)**).
 
 ---
 
 ### ➡️ Related
 
-- Runtime controls (headers, logging) → **[Advanced](advanced.md)**
+- Runtime controls (headers, logging) → **[Configuration](configuration.md)**
 - JWT auth and reauthorization → **[Events & Authentication](events-and-auth.md)**
-- Something not working? → **[Troubleshooting & FAQ](troubleshooting.md)**
+- Something not working? → **[Operations and troubleshooting](runbook.md)**

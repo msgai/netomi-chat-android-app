@@ -1,4 +1,13 @@
-# Netomi Mobile Chat SDK (Android)
+---
+title: Netomi Mobile Chat SDK (Android)
+summary: Sample Android app and integration docs for the Netomi chat SDK (com.netomi.chat:chat-widget-android).
+owner: Netomi
+status: active
+type: library
+lastReviewed: 2026-12-03
+---
+
+# NetomiSampleApplication
 
 ## Overview
 
@@ -12,9 +21,13 @@ app. It supports:
 - 🔐 Optional JWT-authenticated sessions
 - 🎙️ Voice output (TTS), with optional voice input (Speech-to-Text add-on module)
 
----
+This repository is a working example app (`:app`, package `com.netomi.sampleapplication`, SDK version `4.1.0`) plus the SDK integration documentation. The SDK source is not in this repo.
 
-## 📚 Documentation
+## Architecture
+
+Single Gradle module `:app` (no `<module>/README.md` files) that calls the public `NCWChatSdk` API from a splash → home → chat flow, plus an FCM service for push. See [Architecture](docs/architecture.md).
+
+### Documentation (deep dives, also indexed in the [Integration guide](docs/integration.md))
 
 ### 📦 [Installation](docs/installation.md)
 
@@ -41,17 +54,17 @@ Register a device push token and handle token refresh.
 Use JWT auth, receive SDK events, send events back, and handle reauthorization.
 **Read this when** your bot uses authenticated sessions or you need event callbacks.
 
-### ⚙️ [Advanced](docs/advanced.md)
+### ⚙️ [Configuration](docs/configuration.md)
 
 Initial menus, custom parameters, custom API headers, and logging.
 **Read this when** you need finer control beyond the basic flow.
 
-### 🔐 [Security & Privacy](docs/security-and-privacy.md)
+### 🔐 [Security and access](docs/security.md)
 
 Play Store Data safety and guidance for keeping secrets and PII out of the SDK.
 **Read this when** you are preparing a Play Store submission or a privacy review.
 
-### 🛠️ [Troubleshooting & FAQ](docs/troubleshooting.md)
+### 🛠️ [Operations and troubleshooting](docs/runbook.md)
 
 Common issues, debugging guidance, and frequently asked questions.
 **Read this when** something isn't working or you want a quick answer.
@@ -61,20 +74,18 @@ Common issues, debugging guidance, and frequently asked questions.
 Breaking changes between major versions and how to update your code.
 **Read this when** you are upgrading to a new major version, or your build fails after upgrading.
 
----
-
-## ⚡ Quick Start
+## Getting started
 
 The three steps below get a basic chat running. See [Installation](docs/installation.md) and [Usage](docs/usage.md) for full details and options.
 
 ### 1. Install
 
 Ensure `mavenCentral()` is in your Gradle repositories, then add the dependency
-(version `4.0.1`) in your app module's `build.gradle(.kts)`:
+(version `4.1.0`) in your app module's `build.gradle(.kts)`:
 
 ```kotlin
 dependencies {
-    implementation("com.netomi.chat:chat-widget-android:4.0.1")
+    implementation("com.netomi.chat:chat-widget-android:4.1.0")
 }
 ```
 
@@ -99,9 +110,7 @@ NCWChatSdk.launch(context = this)
 
 For prefilled queries, custom animations, error handling, hiding/resuming, and more, continue to the [Usage](docs/usage.md) guide.
 
----
-
-## ✅ Prerequisites (at a glance)
+### Prerequisites (at a glance)
 
 - Android Studio 2022.2 or newer
 - `minSdkVersion` 26 or higher
@@ -111,9 +120,7 @@ For prefilled queries, custom animations, error handling, hiding/resuming, and m
 
 Full details, including managed dependency versions, are in [Installation](docs/installation.md).
 
----
-
-## 🧪 Example App
+### Example app
 
 This repository is a working example app that demonstrates SDK integration.
 
@@ -121,16 +128,41 @@ This repository is a working example app that demonstrates SDK integration.
 2. Replace `YOUR_BOT_REF_ID` and `environment` with your own values.
 3. Build & run on an emulator or device (API 26+).
 
----
+More: [Getting started](docs/getting-started.md).
 
-## 🛠 Support
+## Configuration
 
-For SDK issues or integration help:
+Bot ID, environment, Gradle/SDK versions and SDK runtime options (initial menu, custom parameters, API headers, logging): see [Configuration](docs/configuration.md).
 
-- 📘 [Netomi Website](https://www.netomi.com)
-- 📩 [support@netomi.com](mailto:support@netomi.com)
+## Security and access
 
----
+Play Store Data safety, JWT handling and keeping secrets/PII out of the SDK: see [Security and access](docs/security.md).
+
+## Operations and troubleshooting
+
+Debugging steps, common issues and FAQ: see [Operations and troubleshooting](docs/runbook.md).
+
+## Integration guide
+
+See [Integration guide](docs/integration.md). The deprecated coordinate `com.netomi.chat:-android` must be replaced by `com.netomi.chat:chat-widget-android`; upgrade notes are in the [Migration Guide](docs/migration.md).
+
+## Deployment and release
+
+See [Deployment and release](docs/deployment.md).
+
+## Testing
+
+See [Testing](docs/testing.md).
+
+## Contributing
+
+See [Contributing](docs/contributing.md).
+
+## Owner and getting help
+
+- Owner: Netomi
+- Status: active
+- Help: [Netomi Website](https://www.netomi.com) or [support@netomi.com](mailto:support@netomi.com).
 
 ## 📄 License
 

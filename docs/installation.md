@@ -1,3 +1,12 @@
+---
+title: Installation
+summary: Add the Netomi chat SDK to an Android project, with desugaring and optional artifacts.
+owner: Netomi
+status: active
+type: library
+lastReviewed: 2026-12-03
+---
+
 # Installation
 
 [← Back to documentation index](../README.md)
@@ -42,11 +51,11 @@
    }
    ```
 
-2. Add the SDK to your **app module** `build.gradle(.kts)` (version `4.0.1`):
+2. Add the SDK to your **app module** `build.gradle(.kts)` (version `4.1.0`):
 
    ```kotlin
    dependencies {
-       implementation("com.netomi.chat:chat-widget-android:4.0.1")
+       implementation("com.netomi.chat:chat-widget-android:4.1.0")
    }
    ```
 
@@ -63,7 +72,7 @@
    }
 
    dependencies {
-       implementation("com.netomi.chat:chat-widget-android:4.0.1")
+       implementation("com.netomi.chat:chat-widget-android:4.1.0")
        coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
    }
    ```
@@ -90,7 +99,7 @@
 implementation("com.netomi.chat:-android:1.1.x")
 
 // ✅ Use this instead
-implementation("com.netomi.chat:chat-widget-android:4.0.1")
+implementation("com.netomi.chat:chat-widget-android:4.1.0")
 ```
 
 ---
@@ -133,8 +142,8 @@ your bot), add the optional `chat-widget-android-analytics` artifact:
 
 ```kotlin
 dependencies {
-    implementation("com.netomi.chat:chat-widget-android:4.0.1")
-    implementation("com.netomi.chat:chat-widget-android-analytics:4.0.1")
+    implementation("com.netomi.chat:chat-widget-android:4.1.0")
+    implementation("com.netomi.chat:chat-widget-android-analytics:4.1.0")
 }
 ```
 
@@ -156,8 +165,8 @@ If you want users to be able to speak their messages, add the optional
 
 ```kotlin
 dependencies {
-    implementation("com.netomi.chat:chat-widget-android:4.0.1")
-    implementation("com.netomi.chat:chat-widget-android-voicestt:4.0.1")
+    implementation("com.netomi.chat:chat-widget-android:4.1.0")
+    implementation("com.netomi.chat:chat-widget-android-voicestt:4.1.0")
 }
 ```
 
@@ -174,4 +183,4 @@ the mic button never appears.
 Installed the SDK? Continue to **[Usage](usage.md)** to initialize and launch
 the chat.
 
-> Hitting a build or sync error? See **[Troubleshooting & FAQ](troubleshooting.md)**.
+> Hitting a build or sync error? See **[Operations and troubleshooting](runbook.md)**.
